@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
-<title>Boldog Új Évet! 🥂</title>
+<title>謹賀新年 🥂</title>
 
 <style>
 * { margin: 0; padding: 0; }
@@ -15,7 +15,7 @@ html, body {
   height: 100%;
   background-color: black;
   color: white;
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: 'Noto Sans JP', sans-serif;
   text-align: center;
   overflow-x: hidden;
 }
@@ -29,21 +29,31 @@ h1 {
 
 .uj-evi-szoveg {
   font-size: 18px;
-  margin: 12px auto 25px auto;
-  max-width: 500px;
+  margin: 14px auto 20px auto;
+  max-width: 540px;
   padding: 0 15px;
-  line-height: 1.5;
+  line-height: 1.6;
   color: #fff8dc;
+}
+
+#japan-udvozlet {
+  font-size: 23px;
+  font-weight: bold;
+  color: #ffd700;
+  margin-top: 10px;
+  letter-spacing: 2px;
+  padding: 0 15px;
 }
 
 .fo-kep {
   width: 300px;
   border-radius: 10px;
+  margin-top: 35px;
   margin-bottom: 20px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
 }
 
-#Ajka {
+#PhnomPenh {
   font-size: 22px;
   font-weight: bold;
   margin: 15px 0;
@@ -100,40 +110,51 @@ h1 {
 </head>
 <body>
 
-<h1>🎄 Boldog Új Évet! 🥂🎄</h1>
-<p class="uj-evi-szoveg">Egészségben, békében és örömökben gazdag boldog új esztendőt kívánunk!</p>
-<p style="font-size: 22px; color: #ffd700; margin-top: 8px; letter-spacing: 2px;">あけましておめでとうございます 🎌</p>
+<h1>🎍 新年のお祝い 🥂🎍</h1>
+<p class="uj-evi-szoveg">健康と平和、そして喜びに満ちた素晴らしい一年になりますように！</p>
+<p id="japan-udvozlet">よいお年をお迎えください 🎌</p>
 
 <img class="fo-kep" src="boroshordo.png" alt="Újévi boroshordó">
 
-<div id="Ajka">--:--:--</div>
+<div id="PhnomPenh">Phnom Penh --:--:--</div>
 
-<button id="sparkleButton">Gyújtsd meg a csillagszórót ✨</button>
+<button id="sparkleButton">線香花火をつける ✨</button>
 <canvas id="sparkleCanvas"></canvas>
 
 <script>
-function ajkaClock() {
-  const date = new Date(); 
-  let hours = date.getHours();
-  let minutes = date.getMinutes();
-  let seconds = date.getSeconds();
+function phnomPenhClock() {
+  const now = new Date();
+  const ppTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Phnom_Penh" }));
+
+  let hours = ppTime.getHours();
+  let minutes = ppTime.getMinutes();
+  let seconds = ppTime.getSeconds();
+  const month = ppTime.getMonth(); // 11 = december, 0 = január
 
   if (hours < 10) hours = '0' + hours;
   if (minutes < 10) minutes = '0' + minutes;
   if (seconds < 10) seconds = '0' + seconds;
 
-  const ajka = 'Nyárád ' + hours + ':' + minutes + ':' + seconds;
+  const ppText = 'Phnom Penh ' + hours + ':' + minutes + ':' + seconds;
   document.body.style.background = '#' + hours + minutes + seconds;
-  document.getElementById('Ajka').innerHTML = ajka;
+  document.getElementById('PhnomPenh').innerHTML = ppText;
 
-  setTimeout(ajkaClock, 1000);
+  // Decemberben még az év végi jókívánság, január 1. 00:00-tól az újévi köszöntő jelenik meg
+  const udvozletElem = document.getElementById('japan-udvozlet');
+  if (month === 11) {
+    udvozletElem.textContent = 'よいお年をお迎えください 🎌';
+  } else {
+    udvozletElem.textContent = '明けましておめでとうございます 🎌';
+  }
+
+  setTimeout(phnomPenhClock, 1000);
 }
-ajkaClock();
+phnomPenhClock();
 
 function createSnowflake() {
   const snowflake = document.createElement("div");
   snowflake.classList.add("snowflake");
-  snowflake.textContent = Math.random() < 0.25 ? "🎄" : "❄";
+  snowflake.textContent = Math.random() < 0.25 ? "🎍" : "❄";
   snowflake.style.left = Math.random() * window.innerWidth + "px";
   snowflake.style.fontSize = (12 + Math.random() * 18) + "px";
   document.body.appendChild(snowflake);
@@ -348,3 +369,4 @@ createLights();
 
 </body>
 </html>
+
