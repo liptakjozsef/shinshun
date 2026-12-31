@@ -1,372 +1,235 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
-<title>謹賀新年 🥂</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>謹賀新年 - Fuji-san</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #141752;
+      color: #ffffff;
+      font-family: "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
 
-<style>
-* { margin: 0; padding: 0; }
+    /* Felső színes fényfüzér */
+    .lights {
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 10px;
+      list-style: none;
+      margin: 0;
+    }
+    .lights li {
+      width: 10px;
+      height: 18px;
+      border-radius: 50%;
+      animation: glow 1.5s infinite alternate;
+    }
+    .lights li:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
+    .lights li:nth-child(4n+2) { background: #ffd11a; box-shadow: 0 0 10px #ffd11a; animation-delay: 0.4s; }
+    .lights li:nth-child(4n+3) { background: #4dff88; box-shadow: 0 0 10px #4dff88; animation-delay: 0.8s; }
+    .lights li:nth-child(4n+4) { background: #4da6ff; box-shadow: 0 0 10px #4da6ff; animation-delay: 1.2s; }
 
-html, body {
-  height: 100%;
-  background-color: black;
-  color: white;
-  font-family: 'Noto Sans JP', sans-serif;
-  text-align: center;
-  overflow-x: hidden;
-}
+    @keyframes glow {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
 
-h1 {
-  margin-top: 45px;
-  font-size: 32px;
-  color: #ffd700;
-  text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
-}
+    /* Újévi üdvözlő szövegek */
+    .container {
+      position: relative;
+      z-index: 10;
+      padding: 15px 20px 80px;
+    }
+    h1 {
+      color: #ffd11a;
+      font-size: 2rem;
+      margin: 15px 0;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 15px;
+      color: #e6e8ff;
+    }
+    .sub-greeting {
+      color: #ffd11a;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
 
-.uj-evi-szoveg {
-  font-size: 18px;
-  margin: 14px auto 20px auto;
-  max-width: 540px;
-  padding: 0 15px;
-  line-height: 1.6;
-  color: #fff8dc;
-}
+    /* Képek és az óra */
+    .fuji-img {
+      width: 340px;
+      max-width: 88%;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+    #FujiSan {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin: 22px 0;
+      letter-spacing: 1.5px;
+    }
+    .daruma-img {
+      width: 220px;
+      max-width: 75%;
+      border-radius: 12px;
+      margin-top: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
 
-#japan-udvozlet {
-  font-size: 23px;
-  font-weight: bold;
-  color: #ffd700;
-  margin-top: 10px;
-  letter-spacing: 2px;
-  padding: 0 15px;
-}
+    /* Hulló díszek */
+    .falling-item {
+      position: fixed;
+      top: -40px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 5;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
 
-.fo-kep {
-  width: 300px;
-  border-radius: 10px;
-  margin-top: 35px;
-  margin-bottom: 20px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-}
-
-#PhnomPenh {
-  font-size: 22px;
-  font-weight: bold;
-  margin: 15px 0;
-  letter-spacing: 1px;
-}
-
-.snowflake {
-  position: fixed;
-  top: -30px;
-  color: white;
-  font-size: 12px;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0.85;
-  z-index: 40;
-}
-
-.falling-bottle {
-  position: fixed;
-  top: -120px;
-  width: 50px;
-  height: auto;
-  border-radius: 8px;
-  pointer-events: none;
-  user-select: none;
-  z-index: 60;
-}
-
-#sparkleButton {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 9999;
-  background: linear-gradient(45deg,#ffb347,#ffcc33);
-  color: #222;
-  border: none;
-  padding: 10px 14px;
-  border-radius: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
-}
-
-#sparkleCanvas {
-  position: fixed;
-  left: 0; top: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 9998;
-  pointer-events: none;
-}
-</style>
-
+    /* Harang gomb és hullámvászon */
+    #bellButton {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      background-color: #f4b41a;
+      color: #141752;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      z-index: 100;
+    }
+    #bellButton:hover { background-color: #ffca3a; }
+    #bellCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
 </head>
 <body>
 
-<h1>🎍 新年のお祝い 🥂🎍</h1>
-<p class="uj-evi-szoveg">健康と平和、そして喜びに満ちた素晴らしい一年になりますように！</p>
-<p id="japan-udvozlet">よいお年をお迎えください 🎌</p>
+  <ul class="lights">
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+  </ul>
 
-<img class="fo-kep" src="fuji_san.jpg" alt="Fudzsi-san">
+  <div class="container">
+    <h1>🎍 新年のお祝い 🥂 🎍</h1>
+    <p class="message">健康と平和、そして喜びに満ちた素晴らしい一年になりますように！</p>
+    <p class="sub-greeting">よいお年をお迎えください 🎌</p>
 
-<div id="PhnomPenh">Phnom Penh --:--:--</div>
+    <!-- Felső Fuji kép: írd át a fájlnevet a saját Fuji képed nevére, ha nem fuji.jpg -->
+    <img src="fuji.jpg" alt="Fuji-san" class="fuji-img">
 
-<button id="sparkleButton">線香花火をつける ✨</button>
-<canvas id="sparkleCanvas"></canvas>
+    <div id="FujiSan">Fuji-san --:--:--</div>
 
-<script>
-function phnomPenhClock() {
-  const now = new Date();
-  const ppTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Phnom_Penh" }));
+    <!-- Alsó Daruma kép -->
+    <img src="dorima.jpg" alt="Daruma" class="daruma-img">
+  </div>
 
-  let hours = ppTime.getHours();
-  let minutes = ppTime.getMinutes();
-  let seconds = ppTime.getSeconds();
-  const month = ppTime.getMonth(); // 11 = december, 0 = január
+  <button id="bellButton">除夜の鐘を鳴らす 🔔</button>
+  <canvas id="bellCanvas"></canvas>
 
-  if (hours < 10) hours = '0' + hours;
-  if (minutes < 10) minutes = '0' + minutes;
-  if (seconds < 10) seconds = '0' + seconds;
-
-  const ppText = 'Phnom Penh ' + hours + ':' + minutes + ':' + seconds;
-  document.body.style.background = '#' + hours + minutes + seconds;
-  document.getElementById('PhnomPenh').innerHTML = ppText;
-
-  // Decemberben még az év végi jókívánság, január 1. 00:00-tól az újévi köszöntő jelenik meg
-  const udvozletElem = document.getElementById('japan-udvozlet');
-  if (month === 11) {
-    udvozletElem.textContent = 'よいお年をお迎えください 🎌';
-  } else {
-    udvozletElem.textContent = '明けましておめでとうございます 🎌';
-  }
-
-  setTimeout(phnomPenhClock, 1000);
-}
-phnomPenhClock();
-
-function createSnowflake() {
-  const snowflake = document.createElement("div");
-  snowflake.classList.add("snowflake");
-  snowflake.textContent = Math.random() < 0.25 ? "🎍" : "❄";
-  snowflake.style.left = Math.random() * window.innerWidth + "px";
-  snowflake.style.fontSize = (12 + Math.random() * 18) + "px";
-  document.body.appendChild(snowflake);
-
-  const fallDuration = 4000 + Math.random() * 6000;
-  let start = Date.now();
-
-  function fall() {
-    const elapsed = Date.now() - start;
-    const progress = elapsed / fallDuration;
-    snowflake.style.top = progress * (window.innerHeight + 30) + "px";
-    snowflake.style.transform = `translateX(${Math.sin(progress * 5) * 20}px)`;
-
-    if (progress < 1) {
-      requestAnimationFrame(fall);
-    } else {
-      snowflake.remove();
+  <script>
+    // 1. Fuji-san (Asia/Tokyo) pontos idő
+    function fujiSanClock() {
+      const now = new Date();
+      const fujiTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+      const h = String(fujiTime.getHours()).padStart(2, "0");
+      const m = String(fujiTime.getMinutes()).padStart(2, "0");
+      const s = String(fujiTime.getSeconds()).padStart(2, "0");
+      document.getElementById("FujiSan").textContent = `Fuji-san ${h}:${m}:${s}`;
     }
-  }
-  fall();
-}
-setInterval(createSnowflake, 220);
+    setInterval(fujiSanClock, 1000);
+    fujiSanClock();
 
-function createMatuaBottle() {
-  const bottle = document.createElement("img");
-  bottle.src = "datemaki.png";
-  bottle.classList.add("falling-bottle");
-
-  bottle.style.left = Math.random() * Math.max(50, window.innerWidth - 60) + "px";
-  bottle.style.width = (40 + Math.random() * 25) + "px";
-  document.body.appendChild(bottle);
-
-  const fallDuration = 5000 + Math.random() * 4000;
-  const spinDirection = Math.random() < 0.5 ? 1 : -1;
-  let start = Date.now();
-
-  function fall() {
-    const elapsed = Date.now() - start;
-    const progress = elapsed / fallDuration;
-    bottle.style.top = (-120 + progress * (window.innerHeight + 240)) + "px";
-    const sway = Math.sin(progress * 4) * 25;
-    const rotate = progress * 360 * spinDirection;
-    bottle.style.transform = `translateX(${sway}px) rotate(${rotate}deg)`;
-
-    if (progress < 1) {
-      requestAnimationFrame(fall);
-    } else {
-      bottle.remove();
+    // 2. Hulló japán újévi díszek és hópelyhek
+    const symbols = ["❄️", "🎍", "🍥", "✨"];
+    function createFallingItem() {
+      const item = document.createElement("div");
+      item.classList.add("falling-item");
+      item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.fontSize = (Math.random() * 14 + 14) + "px";
+      const duration = Math.random() * 5 + 5;
+      item.style.animationDuration = duration + "s";
+      document.body.appendChild(item);
+      setTimeout(() => item.remove(), duration * 1000);
     }
-  }
-  fall();
-}
+    setInterval(createFallingItem, 450);
 
-createMatuaBottle();
-setTimeout(createMatuaBottle, 500);
-setTimeout(createMatuaBottle, 1000);
-setInterval(createMatuaBottle, 1500);
-
-function createLights() {
-  const lightsContainer = document.createElement("div");
-  lightsContainer.style.position = "fixed";
-  lightsContainer.style.top = "0";
-  lightsContainer.style.left = "0";
-  lightsContainer.style.width = "100%";
-  lightsContainer.style.display = "flex";
-  lightsContainer.style.justifyContent = "space-around";
-  lightsContainer.style.pointerEvents = "none";
-  lightsContainer.style.padding = "10px 0";
-  document.body.appendChild(lightsContainer);
-
-  const colors = ["red", "yellow", "green", "blue", "orange", "purple"];
-
-  for (let i = 0; i < 25; i++) {
-    const bulb = document.createElement("div");
-    bulb.style.width = "12px";
-    bulb.style.height = "20px";
-    bulb.style.borderRadius = "50%";
-    bulb.style.background = colors[Math.floor(Math.random() * colors.length)];
-    bulb.style.opacity = "0.6";
-    lightsContainer.appendChild(bulb);
-
-    setInterval(() => {
-      bulb.style.opacity = Math.random() > 0.5 ? "1" : "0.3";
-    }, 500 + Math.random() * 500);
-  }
-}
-createLights();
-
-(() => {
-  const canvas = document.getElementById('sparkleCanvas');
-  const ctx = canvas.getContext('2d');
-  const btn = document.getElementById('sparkleButton');
-
-  function resize() {
-    canvas.width = window.innerWidth * devicePixelRatio;
-    canvas.height = window.innerHeight * devicePixelRatio;
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  class Spark {
-    constructor(x, y) {
-      this.x = x;
-      this.y = y;
-      const speed = 1 + Math.random() * 3;
-      const angle = -Math.PI/2 + (Math.random() - 0.5) * Math.PI/3;
-      this.vx = Math.cos(angle) * speed;
-      this.vy = Math.sin(angle) * speed - Math.random() * 1.5;
-      this.size = 1 + Math.random() * 3;
-      this.life = 600 + Math.random() * 800;
-      this.age = 0;
-      const palettes = [[255,200,60], [255,150,40], [255,220,120], [255,100,60]];
-      this.color = palettes[Math.floor(Math.random() * palettes.length)];
-      this.alpha = 1;
+    // 3. Szilveszteri templomi harang (Joya no Kane) hang és arany gyűrűk
+    const canvas = document.getElementById("bellCanvas");
+    const ctx = canvas.getContext("2d");
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
-    update(dt) {
-      this.age += dt;
-      this.vy += 0.0025 * dt;
-      this.vx *= 0.999;
-      this.vy *= 0.999;
-      this.x += this.vx * dt/16;
-      this.y += this.vy * dt/16;
-      this.alpha = Math.max(0, 1 - this.age / this.life);
-      this.size *= 0.999;
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    let rings = [];
+
+    function playTempleBell() {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 3.5);
+      gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 3.5);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 3.5);
     }
-    draw(ctx) {
-      ctx.save();
-      ctx.globalAlpha = this.alpha;
-      const [r,g,b] = this.color;
-      ctx.fillStyle = `rgba(${r},${g},${b},${0.12*this.alpha})`;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size*3, 0, Math.PI*2);
-      ctx.fill();
 
-      ctx.fillStyle = `rgba(${r},${g},${b},${this.alpha})`;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
-      ctx.fill();
-      ctx.restore();
-    }
-    isDead() {
-      return this.age >= this.life || this.alpha <= 0.02 || this.y > window.innerHeight + 20;
-    }
-  }
+    document.getElementById("bellButton").addEventListener("click", () => {
+      playTempleBell();
+      rings.push({ x: canvas.width / 2, y: canvas.height / 2, radius: 10, alpha: 1 });
+    });
 
-  let sparks = [];
-  let emitting = false;
-  let lastTime = performance.now();
-  let emitterX = window.innerWidth - 100;
-  let emitterY = window.innerHeight - 120;
-
-  btn.addEventListener('click', () => {
-    const rect = btn.getBoundingClientRect();
-    emitterX = rect.left + rect.width/2;
-    emitterY = rect.top + rect.height/2 - 10;
-    startSparkle();
-  });
-
-  document.addEventListener('click', (e) => {
-    if (e.target === btn) return;
-    emitterX = e.clientX;
-    emitterY = e.clientY;
-    startSparkle();
-  });
-
-  function startSparkle() {
-    if (emitting) return;
-    emitting = true;
-    setTimeout(() => { emitting = false; }, 3500);
-  }
-
-  function frame(now) {
-    const dt = now - lastTime;
-    lastTime = now;
-    ctx.clearRect(0,0,canvas.width, canvas.height);
-
-    if (emitting) {
-      const count = 8 + Math.floor(Math.random() * 8);
-      for (let i=0;i<count;i++) {
-        const s = new Spark(emitterX + (Math.random()-0.5)*8, emitterY + (Math.random()-0.5)*8);
-        s.vx += (Math.random()-0.5)*1.5;
-        s.vy += -Math.random()*2;
-        s.life = 350 + Math.random()*600;
-        sparks.push(s);
+    function animateRings() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const r = rings[i];
+        r.radius += 4;
+        r.alpha -= 0.012;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(244, 180, 26, ${r.alpha})`;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        if (r.alpha <= 0) rings.splice(i, 1);
       }
-      if (Math.random() < 0.15) {
-        const s2 = new Spark(emitterX, emitterY);
-        s2.size = 0.8 + Math.random()*1.8;
-        s2.vx *= 0.2;
-        s2.vy *= 0.2 - Math.random()*0.5;
-        s2.life = 120 + Math.random()*200;
-        sparks.push(s2);
-      }
+      requestAnimationFrame(animateRings);
     }
-
-    for (let i = sparks.length-1; i >= 0; i--) {
-      const p = sparks[i];
-      p.update(dt);
-      p.draw(ctx);
-      if (p.isDead()) sparks.splice(i,1);
-    }
-
-    requestAnimationFrame(frame);
-  }
-
-  requestAnimationFrame(frame);
-})();
-</script>
-
+    animateRings();
+  </script>
 </body>
 </html>
+
 
